@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dos Tierras, Dos Tiempos | Cristología Básica</title>
+<style>
+:root{
+  --papyrus:#E8DCC4;
+  --clay:#B5663B;
+  --olive:#6B7048;
+  --ink:#2E2A24;
+  --gold:#C9A227;
+  --stone:#D8D2C2;
+  --night:#3A3530;
+  --display: 'Spectral', Georgia, serif;
+  --body: 'Inter', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+@import url('https://fonts.googleapis.com/css2?family=Spectral:wght@300;500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:var(--body);
+  background:var(--papyrus);
+  color:var(--ink);
+  min-height:100vh;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(181,102,59,0.05) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(107,112,72,0.06) 0%, transparent 45%);
+}
+
+/* NAV */
+nav{
+  position:sticky; top:0; z-index:100;
+  background:rgba(232,220,196,0.92);
+  backdrop-filter:blur(6px);
+  border-bottom:2px solid var(--ink);
+  display:flex; justify-content:space-between; align-items:center;
+  padding:14px 28px; flex-wrap:wrap; gap:10px;
+}
+nav .brand{
+  font-family:var(--display); font-weight:700; font-size:1.3rem;
+  letter-spacing:0.5px;
+}
+nav .brand span{color:var(--clay);}
+.navlinks{display:flex; gap:6px; flex-wrap:wrap;}
+.navlinks button{
+  font-family:var(--mono); font-size:0.72rem; text-transform:uppercase;
+  letter-spacing:0.08em;
+  background:none; border:1px solid var(--ink); color:var(--ink);
+  padding:7px 12px; cursor:pointer; border-radius:2px;
+  transition:all .2s;
+}
+.navlinks button:hover, .navlinks button.active{
+  background:var(--ink); color:var(--papyrus);
+}
+
+/* SECTIONS */
+section{
+  min-height:100vh; padding:80px 8% 60px;
+  display:flex; flex-direction:column; justify-content:center;
+  scroll-margin-top:70px;
+}
+.eyebrow{
+  font-family:var(--mono); font-size:0.78rem; letter-spacing:0.2em;
+  text-transform:uppercase; color:var(--clay); margin-bottom:14px;
+}
+h1{font-family:var(--display); font-size:clamp(2.2rem,5vw,4rem); font-weight:700; line-height:1.05; max-width:14ch;}
+h2{font-family:var(--display); font-size:clamp(1.6rem,3.5vw,2.6rem); font-weight:700; margin-bottom:20px;}
+h3{font-family:var(--display); font-size:1.3rem; font-weight:700; margin-bottom:10px;}
+p{line-height:1.7; font-size:1.02rem; max-width:65ch;}
+.lead{font-size:1.2rem; color:var(--night); max-width:55ch; margin-top:20px;}
+
+/* HERO */
+#inicio{align-items:center; text-align:left; position:relative; overflow:hidden;}
+.hero-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:50px; align-items:center; width:100%;}
+.hero-glyph{
+  font-family:var(--display); font-size:min(28vw,320px); line-height:1; color:var(--ink);
+  opacity:0.06; position:absolute; right:-40px; top:50%; transform:translateY(-50%);
+  font-weight:700; pointer-events:none; user-select:none;
+}
+.hero-meta{
+  display:flex; gap:30px; margin-top:35px; flex-wrap:wrap;
+}
+.hero-meta .item{font-family:var(--mono); font-size:0.85rem;}
+.hero-meta .item b{display:block; font-family:var(--display); font-size:1.6rem; color:var(--clay);}
+.hero-card{
+  background:var(--ink); color:var(--papyrus); padding:36px;
+  border-radius:4px; font-family:var(--mono); font-size:0.9rem; line-height:1.8;
+}
+.hero-card .gold{color:var(--gold); font-weight:500;}
+
+/* TIMELINE BAR */
+.timebar{
+  display:flex; align-items:center; gap:0; margin:50px 0 30px; max-width:100%;
+}
+.timebar .seg{
+  flex:1; height:6px; background:var(--olive); position:relative;
+}
+.timebar .seg.gap{background:transparent; flex:0.3;}
+.timebar .seg:first-child{background:var(--clay);}
+.timebar .dot{
+  position:absolute; top:-7px; width:20px; height:20px; border-radius:50%;
+  background:var(--ink); border:3px solid var(--papyrus);
+}
+.timebar .seg:first-child .dot{left:-10px; background:var(--clay);}
+.timebar .seg:last-child .dot{right:-10px; background:var(--olive);}
+.timelabels{display:flex; justify-content:space-between; font-family:var(--mono); font-size:0.78rem; color:var(--night);}
+
+/* COMPARISON GRID */
+.compare-wrap{display:grid; grid-template-columns:1fr 1fr; gap:0; border:2px solid var(--ink); border-radius:6px; overflow:hidden; margin-top:30px;}
+.compare-col{padding:28px; position:relative;}
+.compare-col.left{background:var(--stone); border-right:2px solid var(--ink);}
+.compare-col.right{background:#EFEAD9;}
+.compare-col .tag{
+  font-family:var(--mono); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.15em;
+  padding:4px 10px; border-radius:20px; display:inline-block; margin-bottom:14px;
+}
+.compare-col.left .tag{background:var(--clay); color:#fff;}
+.compare-col.right .tag{background:var(--olive); color:#fff;}
+.compare-col ul{list-style:none; margin-top:12px;}
+.compare-col li{
+  padding:10px 0 10px 22px; border-bottom:1px solid rgba(0,0,0,0.08);
+  font-size:0.95rem; position:relative; line-height:1.5;
+}
+.compare-col li:last-child{border-bottom:none;}
+.compare-col li::before{
+  content:'—'; position:absolute; left:0; color:var(--clay); font-family:var(--mono);
+}
+.compare-col.right li::before{color:var(--olive);}
+@media(max-width:780px){.compare-wrap{grid-template-columns:1fr;} .compare-col.left{border-right:none; border-bottom:2px solid var(--ink);}}
+
+/* CARDS GRID */
+.cardgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-top:30px;}
+.card{
+  background:#fff; border:1px solid rgba(0,0,0,0.1); border-left:4px solid var(--clay);
+  padding:22px; border-radius:4px; transition:transform .2s, box-shadow .2s;
+}
+.card:hover{transform:translateY(-3px); box-shadow:0 8px 20px rgba(0,0,0,0.08);}
+.card .num{font-family:var(--mono); font-size:0.75rem; color:var(--clay); letter-spacing:0.1em;}
+.card.olive{border-left-color:var(--olive);}
+.card.olive .num{color:var(--olive);}
+
+/* QUESTION SECTIONS */
+.qheader{
+  display:flex; align-items:baseline; gap:18px; margin-bottom:10px;
+}
+.qheader .qnum{
+  font-family:var(--display); font-size:3.2rem; font-weight:700; color:var(--gold);
+  line-height:0.8;
+}
+.divider{height:2px; background:var(--ink); width:60px; margin:24px 0;}
+
+/* ACCORDION */
+.accordion{margin-top:24px; border:2px solid var(--ink); border-radius:6px; overflow:hidden;}
+.acc-item{border-bottom:1px solid var(--ink);}
+.acc-item:last-child{border-bottom:none;}
+.acc-btn{
+  width:100%; text-align:left; background:var(--stone); border:none; cursor:pointer;
+  padding:18px 22px; font-family:var(--display); font-weight:700; font-size:1.05rem;
+  display:flex; justify-content:space-between; align-items:center; color:var(--ink);
+}
+.acc-btn:hover{background:#cfc8b6;}
+.acc-btn .plus{font-family:var(--mono); font-size:1.3rem; transition:transform .25s;}
+.acc-btn.open .plus{transform:rotate(45deg);}
+.acc-panel{
+  max-height:0; overflow:hidden; transition:max-height .35s ease; background:#fdfcf8;
+}
+.acc-panel.open{max-height:600px;}
+.acc-inner{padding:20px 24px;}
+
+/* QUIZ */
+.quiz-box{
+  background:var(--ink); color:var(--papyrus); padding:32px; border-radius:6px; margin-top:30px;
+}
+.quiz-box h3{color:var(--gold);}
+.quiz-opts{display:flex; flex-direction:column; gap:10px; margin-top:18px;}
+.quiz-opts button{
+  text-align:left; padding:14px 18px; background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.2); color:var(--papyrus); border-radius:4px;
+  cursor:pointer; font-family:var(--body); font-size:0.95rem; transition:all .2s;
+}
+.quiz-opts button:hover{background:rgba(255,255,255,0.12);}
+.quiz-opts button.correct{background:var(--olive); border-color:var(--olive);}
+.quiz-opts button.wrong{background:var(--clay); border-color:var(--clay);}
+.quiz-feedback{margin-top:14px; font-size:0.9rem; min-height:1.5em; font-family:var(--mono);}
+
+/* COMMIT BOX */
+.commit-box{
+  border:2px dashed var(--olive); border-radius:6px; padding:30px; margin-top:30px;
+  background:rgba(107,112,72,0.06);
+}
+textarea{
+  width:100%; min-height:140px; margin-top:14px; padding:14px; font-family:var(--body);
+  font-size:0.95rem; border:1px solid var(--ink); border-radius:4px; resize:vertical;
+  background:#fdfcf8;
+}
+.save-btn{
+  margin-top:12px; background:var(--olive); color:#fff; border:none; padding:12px 26px;
+  border-radius:4px; font-family:var(--mono); font-size:0.8rem; letter-spacing:0.1em;
+  text-transform:uppercase; cursor:pointer;
+}
+.save-status{font-family:var(--mono); font-size:0.78rem; color:var(--olive); margin-top:10px; min-height:1.2em;}
+
+/* STATS */
+.stat-row{display:flex; gap:30px; flex-wrap:wrap; margin-top:30px;}
+.stat{
+  flex:1; min-width:160px; background:#fff; border:1px solid rgba(0,0,0,0.1);
+  padding:22px; border-radius:4px; border-top:4px solid var(--clay);
+}
+.stat.olive{border-top-color:var(--olive);}
+.stat b{font-family:var(--display); font-size:2.2rem; display:block; color:var(--ink);}
+.stat span{font-family:var(--mono); font-size:0.75rem; color:var(--night); text-transform:uppercase;}
+
+/* FOOTER */
+footer{
+  background:var(--ink); color:var(--papyrus); padding:40px 8%; font-family:var(--mono);
+  font-size:0.8rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px;
+}
+footer a{color:var(--gold);}
+
+.source-tag{
+  display:inline-block; font-family:var(--mono); font-size:0.7rem; color:var(--night);
+  background:rgba(0,0,0,0.05); padding:3px 8px; border-radius:3px; margin-top:6px;
+}
+
+::selection{background:var(--gold); color:var(--ink);}
+@media(max-width:780px){.hero-grid{grid-template-columns:1fr;} .hero-glyph{display:none;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Dos Tierras<span>·</span>Dos Tiempos</div>
+  <div class="navlinks">
+    <button onclick="go('inicio')" class="active">Inicio</button>
+    <button onclick="go('palestina')">Palestina S.I</button>
+    <button onclick="go('colombia')">Colombia Hoy</button>
+    <button onclick="go('p1')">Pregunta 1</button>
+    <button onclick="go('p2')">Pregunta 2</button>
+    <button onclick="go('p3')">Pregunta 3</button>
+  </div>
+</nav>
+
+<section id="inicio">
+  <div class="hero-glyph">α Ω</div>
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Cristología Básica · Universidad Pontificia Bolivariana · Andrés Gómez Machado </div>
+      <h1>Dos tierras separadas por dos mil años. ¿Cuánto ha cambiado realmente la condición humana?</h1>
+      <p class="lead">Un recorrido comparativo entre la Palestina del siglo I —el mundo de Jesús de Nazaret— y la Colombia de hoy, desde la mirada de un estudiante de Ingeniería en Ciencia de Datos.</p>
+      <div class="hero-meta">
+        <div class="item"><b>~2000</b>años de distancia</div>
+        <div class="item"><b>2</b>contextos</div>
+        <div class="item"><b>3</b>preguntas clave</div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <p>"El evangelio que predicamos no será el evangelio de Jesucristo si no toma partido por aquellos contra quienes se está pecando: <span class="gold">los pobres y los oprimidos</span>."</p>
+      <p style="margin-top:14px; font-size:0.78rem; opacity:0.7;">— A. Nolan, ¿Quién es este hombre?, cap. 3</p>
+    </div>
+  </div>
+</section>
+
+<section id="palestina">
+  <div class="eyebrow">Recurso 4.1 · Cortés Calvo & Pagola</div>
+  <h2>La tierra de Jesús: Galilea bajo el Imperio</h2>
+  <p>Nazaret era una aldea minúscula —parte de un conjunto de pequeños poblados rurales en una zona montañosa de Galilea— sin relevancia política ni religiosa. Jesús crece en un entorno campesino, profundamente marcado por la cercanía vecinal: el préstamo de pan, los favores entre familias, las puertas que se abren de noche para un amigo.</p>
+  <p style="margin-top:14px;">Por encima de esa vida cotidiana se extendía el peso del Imperio Romano: decenas de legiones controlaban un territorio que iba de España a Mesopotamia. Galilea, bajo el gobierno de Herodes Antipas, vivía un proceso de urbanización forzada —ciudades como Tiberíades se construían para honrar al emperador— mientras la mayoría de la población rural cargaba con tributos, deudas y el riesgo constante de caer en la miseria.</p>
+
+  <div class="cardgrid">
+    <div class="card">
+      <div class="num">GEOGRAFÍA</div>
+      <h3>Aldea rural, periferia imperial</h3>
+      <p>Nazaret, una de ~19 pequeñas poblaciones en la zona montañosa galilea; lejos de los centros de poder de Jerusalén y Roma.</p>
+    </div>
+    <div class="card">
+      <div class="num">POLÍTICA</div>
+      <h3>Dominio romano + tetrarcas</h3>
+      <p>Galilea gobernada por Herodes Antipas bajo la sombra del Imperio; urbanización al servicio del poder (Tiberíades, en honor a Tiberio).</p>
+    </div>
+    <div class="card">
+      <div class="num">ECONOMÍA</div>
+      <h3>Subsistencia y tributos</h3>
+      <p>La prioridad de las familias campesinas era sobrevivir tras pagar impuestos y recaudaciones, evitando la espiral de deudas.</p>
+    </div>
+    <div class="card">
+      <div class="num">RELIGIÓN</div>
+      <h3>Fe cotidiana, sin grandes discursos</h3>
+      <p>Jesús aprende a orar en familia; el sábado como día de descanso y unión. Para entender su mensaje no se requerían estudios especiales.</p>
+    </div>
+    <div class="card olive">
+      <div class="num">SOCIAL · NOLAN, CAP. 3</div>
+      <h3>Opción por los pobres y oprimidos</h3>
+      <p>Jesús alinea su misión con la denuncia de Juan el Bautista: una conversión del corazón, compartir con quien no tiene, no enriquecerse a costa de otros. Su práctica —curaciones, perdón, anuncio del Reino— nace de la <b>compasión</b> ante el sufrimiento de su pueblo.</p>
+    </div>
+    <div class="card olive">
+      <div class="num">PAGOLA, CAP. 2</div>
+      <h3>Un profeta itinerante de Galilea</h3>
+      <p>Jesús, judío de Galilea, recorre la región hablando de una nueva experiencia de Dios cercana a la gente sencilla, alejada del lenguaje técnico de las élites religiosas de Jerusalén.</p>
+    </div>
+  </div>
+  <div class="source-tag">Fuentes: Cortés Calvo, cap. 6 · Pagola, cap. 2 · Nolan, cap. 3</div>
+</section>
+
+<section id="colombia">
+  <div class="eyebrow">Recurso 4.3 · DANE 2024</div>
+  <h2>Colombia hoy: una radiografía con datos</h2>
+  <p>Dos mil años después, en otro continente, Colombia enfrenta tensiones que —vistas con cuidado— resuenan con el panorama de la Galilea de Jesús: territorios periféricos abandonados, desigualdad económica marcada, y comunidades que sostienen su identidad religiosa y social desde lo cotidiano.</p>
+
+  <div class="stat-row">
+    <div class="stat">
+      <b>31.8%</b>
+      <span>Pobreza monetaria nacional, 2024 (DANE)</span>
+    </div>
+    <div class="stat olive">
+      <b>11.7%</b>
+      <span>Pobreza monetaria extrema nacional, 2024</span>
+    </div>
+    <div class="stat">
+      <b>42.5%</b>
+      <span>Pobreza en zonas rurales y centros poblados</span>
+    </div>
+    <div class="stat olive">
+      <b>67.4%</b>
+      <span>Pobreza en Chocó, el departamento más afectado</span>
+    </div>
+  </div>
+
+  <div class="cardgrid" style="margin-top:18px;">
+    <div class="card">
+      <div class="num">GEOGRAFÍA</div>
+      <h3>Centro vs. periferia</h3>
+      <p>Mientras Bogotá registra 19.6% de pobreza, Chocó y La Guajira superan el 65%: una brecha territorial profunda entre el centro político y las regiones periféricas, similar a la distancia entre Jerusalén y la Galilea rural.</p>
+    </div>
+    <div class="card">
+      <div class="num">ECONOMÍA</div>
+      <h3>La línea de subsistencia</h3>
+      <p>En 2024 la línea de pobreza fue de $460.198 mensuales por persona; cerca de 16.2 millones de colombianos viven por debajo de ese umbral, luchando —como las familias campesinas de Galilea— por cubrir lo básico tras los gastos fijos.</p>
+    </div>
+    <div class="card">
+      <div class="num">SOCIAL</div>
+      <h3>Mejora reciente, brechas persistentes</h3>
+      <p>2024 registró la pobreza más baja desde 2012 (-2.8 puntos), pero ciudades como Riohacha empeoraron, mostrando que el progreso nacional no llega igual a todos los territorios.</p>
+    </div>
+    <div class="card olive">
+      <div class="num">POLÍTICA Y RELIGIÓN</div>
+      <h3>Estado, fe y tejido comunitario</h3>
+      <p>Colombia sigue siendo mayoritariamente religiosa (católica y cristiana evangélica), y en muchas regiones marginadas —al igual que en Galilea— son las redes comunitarias y religiosas las que sostienen a la población ante la ausencia o lentitud del Estado.</p>
+    </div>
+  </div>
+  <div class="source-tag">Fuente: DANE, Pobreza Monetaria y Multidimensional 2024 — www.dane.gov.co</div>
+</section>
+
+<section id="p1">
+  <div class="qheader"><span class="qnum">01</span><h2>Paralelo: Galilea S.I vs. Colombia 2026</h2></div>
+  <p>A partir de Cortés Calvo (cap. 6) y los datos del DANE: ¿qué similitudes y diferencias hay entre estas dos culturas, vistas desde lo geográfico, político, económico, religioso y social?</p>
+  <div class="divider"></div>
+  <div class="compare-wrap">
+    <div class="compare-col left">
+      <span class="tag">Similitudes</span>
+      <ul>
+        <li><b>Geografía:</b> ambas tienen un "centro" de poder (Jerusalén / Bogotá) y periferias rurales empobrecidas (Galilea / Chocó, La Guajira).</li>
+        <li><b>Economía:</b> la mayoría de la población vive al límite de la subsistencia, después de cubrir cargas fijas (tributos romanos / canasta básica y servicios).</li>
+        <li><b>Política:</b> decisiones tomadas desde un poder central distante que no siempre se traduce en bienestar para las regiones periféricas.</li>
+        <li><b>Social:</b> en ambos casos, las redes comunitarias (vecinales, familiares, religiosas) sostienen a quienes el sistema no alcanza.</li>
+        <li><b>Religioso:</b> la fe se vive de forma cotidiana y popular, más que como discurso académico, tanto en la Galilea rural como en buena parte de la Colombia rural.</li>
+      </ul>
+    </div>
+    <div class="compare-col right">
+      <span class="tag">Diferencias</span>
+      <ul>
+        <li><b>Estructura política:</b> Galilea era territorio ocupado por un imperio extranjero (Roma); Colombia es una república soberana con instituciones democráticas propias.</li>
+        <li><b>Escala y datos:</b> hoy existen instituciones como el DANE que cuantifican la pobreza con precisión; en el siglo I no había estadísticas, solo testimonios y crónicas.</li>
+        <li><b>Movilidad social:</b> en Colombia existe (al menos formalmente) educación pública, mercado laboral formal y movilidad social posibles; en Galilea la estructura social era prácticamente fija.</li>
+        <li><b>Tecnología:</b> Colombia atraviesa una transición digital (datos, conectividad) inexistente en el mundo agrario de Jesús.</li>
+        <li><b>Pluralismo religioso:</b> Colombia es religiosamente diversa hoy; la Galilea del siglo I era predominantemente judía bajo presión cultural helenística-romana.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="p2">
+  <div class="qheader"><span class="qnum">02</span><h2>Un aporte desde Ciencia de Datos</h2></div>
+  <p>Asumiendo un contexto colombiano actual y uno del tiempo de Jesús afines a mi carrera (Ingeniería en Ciencia de Datos), ¿cómo estructuraría un aporte que beneficie a ambas culturas, dadas sus condiciones?</p>
+  <div class="divider"></div>
+
+  <div class="accordion">
+    <div class="acc-item">
+      <button class="acc-btn open" onclick="toggleAcc(this)">
+        Contexto colombiano actual: datos para la equidad territorial
+        <span class="plus">+</span>
+      </button>
+      <div class="acc-panel open">
+        <div class="acc-inner">
+          <p>Con los datos del DANE (pobreza por municipio, líneas de pobreza, indicadores multidimensionales), un proyecto de ciencia de datos podría construir <b>modelos de focalización social</b>: identificar con precisión qué hogares y territorios (como Chocó o La Guajira) requieren intervención prioritaria, optimizando subsidios como Renta Ciudadana y evitando que la ayuda se concentre solo en zonas urbanas ya visibles.</p>
+          <p style="margin-top:10px;">Esto estructuraría un aporte real: pasar de "saber que hay pobreza" a "saber exactamente dónde, por qué y cómo intervenir", con tableros públicos y modelos predictivos que el Estado y las comunidades puedan usar.</p>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        Contexto del tiempo de Jesús: el "censo" como herramienta de poder vs. cuidado
+        <span class="plus">+</span>
+      </button>
+      <div class="acc-panel">
+        <div class="acc-inner">
+          <p>En la Palestina del siglo I, los registros (censos, tributos) eran herramientas del Imperio para extraer recursos de la población —no para cuidarla. Jesús, en cambio, "contaba" a las personas una por una: conocía a sus vecinos, sus necesidades, su sufrimiento concreto (Pagola, Nolan).</p>
+          <p style="margin-top:10px;">Si yo tuviera, hipotéticamente, las herramientas de datos de hoy en ese contexto, la estructura del aporte sería invertir la lógica del censo romano: usar el registro de la población <b>a favor</b> de los más pobres —para repartir mejor, no para extraer más—, igual que Jesús ponía su atención en quienes el sistema ignoraba.</p>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        Síntesis: el mismo principio, dos tiempos distintos
+        <span class="plus">+</span>
+      </button>
+      <div class="acc-panel">
+        <div class="acc-inner">
+          <p>En ambos casos, la estructura del aporte es la misma: <b>usar la información disponible para hacer visibles a los invisibles</b>. En Galilea, eso significaba que Jesús se acercara personalmente a los pobres y oprimidos. Hoy, con ciencia de datos, significa transformar las cifras frías del DANE en decisiones concretas que lleguen a los territorios más golpeados —Chocó, La Guajira, el Cauca rural— igual que Jesús llegaba a Nazaret, Capernaúm y los pueblos olvidados de Galilea.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quiz-box">
+    <h3>Autoevaluación rápida</h3>
+    <p style="font-size:0.95rem;">Según Nolan (cap. 3), ¿cuál es el motivo principal por el que Jesús actúa a favor de los pobres y oprimidos?</p>
+    <div class="quiz-opts" id="quiz1">
+      <button onclick="answer(this,false)">Demostrar su poder y autoridad ante las élites religiosas</button>
+      <button onclick="answer(this,true)">La compasión: una respuesta profunda al sufrimiento ajeno</button>
+      <button onclick="answer(this,false)">Cumplir una norma legal impuesta por la sinagoga</button>
+    </div>
+    <div class="quiz-feedback" id="feedback1"></div>
+  </div>
+</section>
+
+<section id="p3">
+  <div class="qheader"><span class="qnum">03</span><h2>Mi compromiso como estudiante UPB</h2></div>
+  <p>A partir de las acciones de Jesús descritas por Pagola (cap. 2) y Nolan (cap. 3) —su cercanía con la gente sencilla, su compasión activa frente al sufrimiento, su opción por los pobres y oprimidos, y su manera de "contar" a cada persona como alguien valioso— ¿a qué me comprometo para transformar la sociedad actual?</p>
+  <div class="divider"></div>
+
+  <div class="cardgrid">
+    <div class="card">
+      <div class="num">ACCIÓN 1 · PAGOLA</div>
+      <h3>Cercanía, no solo discurso técnico</h3>
+      <p>Jesús no impresionaba con grandes discursos teológicos; hablaba el lenguaje de su gente. <b>Compromiso:</b> comunicar mis análisis de datos en términos comprensibles para comunidades y líderes locales, no solo para expertos.</p>
+    </div>
+    <div class="card olive">
+      <div class="num">ACCIÓN 2 · NOLAN</div>
+      <h3>Compasión como motor, no la fama</h3>
+      <p>Jesús actuaba por compasión, no por demostrar poder. <b>Compromiso:</b> orientar mis proyectos de datos hacia problemas reales de poblaciones vulnerables, evitando que la tecnología sea solo un fin en sí misma.</p>
+    </div>
+    <div class="card">
+      <div class="num">ACCIÓN 3 · NOLAN</div>
+      <h3>Opción preferencial por los últimos</h3>
+      <p>El Reino que anuncia Jesús es primero para los pobres y oprimidos. <b>Compromiso:</b> priorizar, dentro de lo posible, proyectos que visibilicen y atiendan a los territorios con mayor pobreza (Chocó, La Guajira, zonas rurales).</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Cristología Básica · UPB · Desafío 2 · Andrés Gómez Machado</div>
+  <div>Fuentes: Cortés Calvo (cap. 6) · Pagola (cap. 2) · Nolan (cap. 3) · DANE 2024</div>
+</footer>
+
+<script>
+function go(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('.navlinks button').forEach(b=>b.classList.remove('active'));
+}
+
+function toggleAcc(btn){
+  const panel = btn.nextElementSibling;
+  const isOpen = panel.classList.contains('open');
+  btn.classList.toggle('open', !isOpen);
+  panel.classList.toggle('open', !isOpen);
+}
+
+function answer(btn, correct){
+  const opts = document.querySelectorAll('#quiz1 button');
+  opts.forEach(o=>o.disabled=true);
+  const fb = document.getElementById('feedback1');
+  if(correct){
+    btn.classList.add('correct');
+    fb.textContent = '✓ Correcto. La compasión es el motor de la acción de Jesús según Nolan.';
+  } else {
+    btn.classList.add('wrong');
+    opts.forEach(o=>{ if(o.textContent.includes('compasión')) o.classList.add('correct'); });
+    fb.textContent = '✗ La respuesta correcta es la compasión ante el sufrimiento.';
+  }
+}
+
+// scroll spy
+const sections = document.querySelectorAll('section');
+const navBtns = document.querySelectorAll('.navlinks button');
+const ids = ['inicio','palestina','colombia','p1','p2','p3'];
+window.addEventListener('scroll', ()=>{
+  let current = ids[0];
+  sections.forEach(sec=>{
+    if(window.scrollY >= sec.offsetTop - 120) current = sec.id;
+  });
+  navBtns.forEach((b,i)=> b.classList.toggle('active', ids[i]===current));
+});
+</script>
+</body>
+</html>
